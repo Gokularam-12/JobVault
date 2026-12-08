@@ -39,7 +39,7 @@ describe("saved-jobs storage module", () => {
   });
 
   after(async () => {
-    // Individual tests clean up via try/finally; hook kept for symmetry.
+    
   });
 
   test("handles missing saved.json safely and returns empty list", async () => {
@@ -252,7 +252,7 @@ describe("saved-jobs HTTP API endpoints", () => {
     const savedPath = join(tempDir, "saved.json");
 
     try {
-      // Server instance 1: save two jobs
+      
       const app1 = await startTestServer(savedPath);
       await fetch(`${app1.baseUrl}/api/saved`, {
         method: "POST",
@@ -266,7 +266,7 @@ describe("saved-jobs HTTP API endpoints", () => {
       });
       await app1.close();
 
-      // Server instance 2: verify both persisted, then remove one
+      
       const app2 = await startTestServer(savedPath);
       const listAfterRestart1 = await (await fetch(`${app2.baseUrl}/api/saved`)).json();
       assert.deepEqual(
@@ -278,7 +278,7 @@ describe("saved-jobs HTTP API endpoints", () => {
       assert.equal(delRes.status, 200);
       await app2.close();
 
-      // Server instance 3: verify removal persisted
+  
       const app3 = await startTestServer(savedPath);
       const listAfterRestart2 = await (await fetch(`${app3.baseUrl}/api/saved`)).json();
       assert.deepEqual(

@@ -1,4 +1,3 @@
-// JobVault HTTP server: serves the JSON API and single-page web UI. Run with `npm start`.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -137,7 +136,6 @@ export function createApp(options = {}) {
   });
 }
 
-// Started directly (npm start), not imported by a test.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   createApp().listen(PORT, () => console.log(`JobVault running on http://localhost:${PORT}`));
 }
